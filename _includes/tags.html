@@ -1,0 +1,7 @@
+{% if include.entry.tags.size > 0 %}
+<div class="post-tags">
+  {% for tag in include.entry.tags %}
+  <a rel="tag" href="{{ ui.home | append: 'tags/' | relative_url }}#tag-{{ tag | slugify: 'raw' | url_encode }}">{{ tag | prepend: '#' | escape }}</a>
+  {% endfor %}
+</div>
+{% endif %}

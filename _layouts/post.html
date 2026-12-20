@@ -1,0 +1,17 @@
+---
+layout: default
+---
+{% assign ui = site.data.ui[page.lang] %}
+<article class="reading">
+  <header>
+    {% include meta.html entry=page body=content %}
+    <h1>{{ page.title | escape }}</h1>
+    {% include tags.html entry=page %}
+  </header>
+  <details class="toc" hidden>
+    <summary>{{ ui.toc }}</summary>
+    <nav aria-label="{{ ui.toc }}"></nav>
+  </details>
+  <div class="prose">{{ content }}</div>
+  <a class="back" href="{{ ui.home | relative_url }}#articles"><svg aria-hidden="true"><use href="#arrow"/></svg>{{ ui.back }}</a>
+</article>

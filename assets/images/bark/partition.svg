@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="574" viewBox="0 0 780 574" role="img" aria-labelledby="title desc" lang="ja">
+<title id="title">森Aの2本の回帰木とその和</title>
+<desc id="desc">木1は2.5以下なら0.8、それ以外は0.5。木2は3.5以下なら0.2、それ以外はマイナス0.5を返す。5つの価格候補のうち、1,100円にあたる入力3で木1の右葉と木2の左葉に到達し、和は0.7になる。</desc>
+<rect width="780" height="574" fill="#fff"/>
+<text x="194" y="30" font-family="Arial,'Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans CJK JP',Meiryo,sans-serif" font-size="27" text-anchor="middle" fill="#151515">木 1</text>
+<defs><marker id="tip151515" viewBox="0 0 14 12" refX="13" refY="6" markerWidth="15" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L14 6 L0 12 Z" fill="#151515"/></marker></defs>
+<path d="M187 58 L101 123" stroke="#151515" stroke-width="2" fill="none" marker-end="url(#tip151515)"/>
+<text x="69" y="83" font-family="'Times New Roman',Times,serif" font-size="29" text-anchor="middle" fill="#151515"><tspan font-style="italic">x</tspan> ≤ 2.5</text>
+<rect x="22" y="125" width="158" height="55" fill="#ffffff" stroke="#151515" stroke-width="1.9"/>
+<text x="101" y="163" font-family="'Times New Roman',Times,serif" font-size="32" text-anchor="middle" fill="#151515"><tspan font-style="italic">a</tspan> = 0.8</text>
+<defs><marker id="tip0066df" viewBox="0 0 14 12" refX="13" refY="6" markerWidth="15" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L14 6 L0 12 Z" fill="#0066df"/></marker></defs>
+<path d="M201 58 L287 123" stroke="#0066df" stroke-width="3.2" fill="none" marker-end="url(#tip0066df)"/>
+<text x="319" y="83" font-family="'Times New Roman',Times,serif" font-size="29" text-anchor="middle" fill="#0066df"><tspan font-style="italic">x</tspan> &gt; 2.5</text>
+<rect x="208" y="125" width="158" height="55" fill="#dcecff" stroke="#0066df" stroke-width="2.6"/>
+<text x="287" y="163" font-family="'Times New Roman',Times,serif" font-size="32" text-anchor="middle" fill="#0066df"><tspan font-style="italic">b</tspan> = 0.5</text>
+<circle cx="194" cy="52" r="10" fill="#ffffff" stroke="#151515" stroke-width="2.1"/>
+<text x="586" y="30" font-family="Arial,'Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans CJK JP',Meiryo,sans-serif" font-size="27" text-anchor="middle" fill="#151515">木 2</text>
+<path d="M579 58 L493 123" stroke="#0066df" stroke-width="3.2" fill="none" marker-end="url(#tip0066df)"/>
+<text x="461" y="83" font-family="'Times New Roman',Times,serif" font-size="29" text-anchor="middle" fill="#0066df"><tspan font-style="italic">x</tspan> ≤ 3.5</text>
+<rect x="414" y="125" width="158" height="55" fill="#dcecff" stroke="#0066df" stroke-width="2.6"/>
+<text x="493" y="163" font-family="'Times New Roman',Times,serif" font-size="32" text-anchor="middle" fill="#0066df"><tspan font-style="italic">c</tspan> = 0.2</text>
+<path d="M593 58 L679 123" stroke="#151515" stroke-width="2" fill="none" marker-end="url(#tip151515)"/>
+<text x="711" y="83" font-family="'Times New Roman',Times,serif" font-size="29" text-anchor="middle" fill="#151515"><tspan font-style="italic">x</tspan> &gt; 3.5</text>
+<rect x="600" y="125" width="158" height="55" fill="#ffffff" stroke="#151515" stroke-width="1.9"/>
+<text x="679" y="163" font-family="'Times New Roman',Times,serif" font-size="32" text-anchor="middle" fill="#151515"><tspan font-style="italic">d</tspan> = −0.5</text>
+<circle cx="586" cy="52" r="10" fill="#ffffff" stroke="#151515" stroke-width="2.1"/>
+<text x="390" y="229" font-family="'Times New Roman',Times,serif" font-size="32" text-anchor="middle" fill="#151515"><tspan font-style="italic">f</tspan>(3) = <tspan fill="#0066df"><tspan font-style="italic">b</tspan> + <tspan font-style="italic">c</tspan></tspan> = 0.5 + 0.2 = 0.7</text>
+<rect x="486.5" y="271" width="161" height="195" fill="#dcecff" stroke="none" stroke-width="0"/>
+<path d="M84 295 L728 295" stroke="#d1d1d1" stroke-width="1.6" fill="none" stroke-dasharray="7 6"/>
+<path d="M76 295 L84 295" stroke="#151515" stroke-width="2" fill="none"/>
+<text x="67" y="304" font-family="'Times New Roman',Times,serif" font-size="29" text-anchor="end" fill="#151515">1.0</text>
+<path d="M84 346.3 L728 346.3" stroke="#d1d1d1" stroke-width="1.6" fill="none" stroke-dasharray="7 6"/>
+<path d="M76 346.3 L84 346.3" stroke="#151515" stroke-width="2" fill="none"/>
+<text x="67" y="355.3" font-family="'Times New Roman',Times,serif" font-size="29" text-anchor="end" fill="#151515">0.7</text>
+<path d="M76 466 L84 466" stroke="#151515" stroke-width="2" fill="none"/>
+<text x="67" y="475" font-family="'Times New Roman',Times,serif" font-size="29" text-anchor="end" fill="#151515">0</text>
+<path d="M486.5 271 L486.5 466" stroke="#6a6a6a" stroke-width="1.7" fill="none" stroke-dasharray="7 6"/>
+<path d="M647.5 271 L647.5 466" stroke="#6a6a6a" stroke-width="1.7" fill="none" stroke-dasharray="7 6"/>
+<path d="M84 265 V466 H745" stroke="#151515" stroke-width="2" fill="none"/>
+<text x="40" y="270" font-family="'Times New Roman',Times,serif" font-size="30" text-anchor="middle" fill="#151515"><tspan font-style="italic">f</tspan>(<tspan font-style="italic">x</tspan>)</text>
+<path d="M84 466 L84 474" stroke="#151515" stroke-width="2" fill="none"/>
+<text x="84" y="505" font-family="'Times New Roman',Times,serif" font-size="28" text-anchor="middle" fill="#151515">0</text>
+<path d="M245 466 L245 474" stroke="#151515" stroke-width="2" fill="none"/>
+<text x="245" y="505" font-family="'Times New Roman',Times,serif" font-size="28" text-anchor="middle" fill="#151515">1</text>
+<path d="M406 466 L406 474" stroke="#151515" stroke-width="2" fill="none"/>
+<text x="406" y="505" font-family="'Times New Roman',Times,serif" font-size="28" text-anchor="middle" fill="#151515">2</text>
+<path d="M486.5 466 L486.5 474" stroke="#151515" stroke-width="2" fill="none"/>
+<text x="486.5" y="505" font-family="'Times New Roman',Times,serif" font-size="28" text-anchor="middle" fill="#151515">2.5</text>
+<path d="M567 466 L567 474" stroke="#151515" stroke-width="2" fill="none"/>
+<text x="567" y="505" font-family="'Times New Roman',Times,serif" font-size="28" text-anchor="middle" fill="#151515">3</text>
+<path d="M647.5 466 L647.5 474" stroke="#151515" stroke-width="2" fill="none"/>
+<text x="647.5" y="505" font-family="'Times New Roman',Times,serif" font-size="28" text-anchor="middle" fill="#151515">3.5</text>
+<path d="M728 466 L728 474" stroke="#151515" stroke-width="2" fill="none"/>
+<text x="728" y="505" font-family="'Times New Roman',Times,serif" font-size="28" text-anchor="middle" fill="#151515">4</text>
+<text x="757" y="493" font-family="'Times New Roman',Times,serif" font-size="32" text-anchor="middle" fill="#151515"><tspan font-style="italic">x</tspan></text>
+<path d="M84 295 L486.5 295" stroke="#0066df" stroke-width="4.2" fill="none"/>
+<circle cx="486.5" cy="295" r="7" fill="#0066df" stroke="#0066df" stroke-width="2.9"/>
+<path d="M486.5 346.3 L647.5 346.3" stroke="#0066df" stroke-width="4.2" fill="none"/>
+<circle cx="486.5" cy="346.3" r="7" fill="#ffffff" stroke="#0066df" stroke-width="2.9"/>
+<circle cx="647.5" cy="346.3" r="7" fill="#0066df" stroke="#0066df" stroke-width="2.9"/>
+<path d="M647.5 466 L728 466" stroke="#0066df" stroke-width="4.2" fill="none"/>
+<circle cx="647.5" cy="466" r="7" fill="#ffffff" stroke="#0066df" stroke-width="2.9"/>
+<g fill="#0066df">
+  <circle cx="84" cy="295" r="13"/>
+  <circle cx="245" cy="295" r="13"/>
+  <circle cx="406" cy="295" r="13"/>
+  <circle cx="728" cy="466" r="13"/>
+</g>
+<path d="M567 346.3 L567 466" stroke="#c52425" stroke-width="2.6" fill="none" stroke-dasharray="6 5"/>
+<circle cx="567" cy="346.3" r="15" fill="white" stroke="#c52425" stroke-width="4"/>
+<circle cx="567" cy="346.3" r="7" fill="#c52425"/>
+<circle cx="138" cy="545" r="7" fill="#0066df" stroke="#0066df" stroke-width="2.9"/>
+<text x="161" y="554" font-family="Arial,'Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans CJK JP',Meiryo,sans-serif" font-size="25" text-anchor="start" fill="#151515">端点を含む</text>
+<circle cx="426" cy="545" r="7" fill="#ffffff" stroke="#0066df" stroke-width="2.9"/>
+<text x="449" y="554" font-family="Arial,'Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans CJK JP',Meiryo,sans-serif" font-size="25" text-anchor="start" fill="#151515">端点を含まない</text>
+</svg>

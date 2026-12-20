@@ -1,0 +1,4 @@
+<figure>
+  <img src="{{ include.src | relative_url }}" alt="{{ include.alt | escape }}"{% if include.width %} width="{{ include.width | escape }}"{% endif %} loading="lazy">
+  {% if include.caption %}<figcaption>{{ include.caption | escape }}</figcaption>{% endif %}
+</figure>

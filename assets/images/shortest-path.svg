@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="face" x2=".48" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#5184ff"/>
+    </linearGradient>
+    <linearGradient id="blue" x2=".1" y2="1">
+      <stop stop-color="#608dff"/><stop offset=".6" stop-color="#2955fc"/><stop offset="1" stop-color="#1e3fd8"/>
+    </linearGradient>
+    <linearGradient id="orange" x2=".4" y2="1">
+      <stop stop-color="#ff9b4e"/><stop offset=".6" stop-color="#ff7021"/><stop offset="1" stop-color="#f54a10"/>
+    </linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#174aaa" stop-opacity=".35"/><stop offset="1" stop-color="#4278ed" stop-opacity="0"/>
+    </radialGradient>
+    <g id="node">
+      <ellipse cy="10" rx="20" ry="10" fill="url(#shadow)"/>
+      <circle r="11.7" fill="url(#blue)" stroke="#fff" stroke-width="2.5"/>
+    </g>
+    <circle id="step" r="11.7" fill="url(#orange)" stroke="#fff" stroke-width="2.7"/>
+    <g id="endpoint">
+      <circle r="20" fill="#fff" stroke="#ff6828" stroke-width="1.8"/>
+      <circle r="13" fill="url(#orange)"/>
+    </g>
+  </defs>
+  <style>@media (max-width: 450px) { .weights { display: none } }</style>
+  <g fill="url(#face)">
+    <path d="M61 273 97 151 172 195Z" opacity="0.31"/>
+    <path d="M61 273 172 195 165 342Z" opacity="0.14"/>
+    <path d="M97 151 172 195 277 151 209 64Z" opacity="0.43"/>
+    <path d="M172 195 165 342 263 277Z" opacity="0.46"/>
+    <path d="M165 342 263 277 303 386Z" opacity="0.26"/>
+    <path d="M263 277 303 386 395 315Z" opacity="0.35"/>
+    <path d="M172 195 277 151 358 178 263 277Z" opacity="0.37"/>
+    <path d="M277 151 209 64 341 42Z" opacity="0.16"/>
+    <path d="M277 151 358 178 485 112 341 42Z" opacity="0.19"/>
+    <path d="M358 178 485 112 452 232Z" opacity="0.52"/>
+    <path d="M263 277 395 315 358 178Z" opacity="0.21"/>
+    <path d="M395 315 358 178 452 232 558 291Z" opacity="0.26"/>
+    <path d="M395 315 558 291 511 370Z" opacity="0.43"/>
+    <path d="M452 232 558 291 659 157 559 195Z" opacity="0.45"/>
+    <path d="M452 232 485 112 559 195Z" opacity="0.16"/>
+    <path d="M485 112 599 57 659 157 559 195Z" opacity="0.29"/>
+  </g>
+  <path d="M97 151 172 195M97 151 209 64M97 151 61 273M172 195 165 342M172 195 263 277M172 195 277 151M172 195 61 273M209 64 277 151M209 64 341 42M165 342 263 277M165 342 303 386M165 342 61 273M263 277 303 386M263 277 395 315M263 277 358 178M277 151 358 178M277 151 341 42M303 386 395 315M395 315 358 178M395 315 558 291M395 315 511 370M358 178 485 112M358 178 452 232M341 42 485 112M485 112 559 195M485 112 599 57M485 112 452 232M558 291 511 370M558 291 452 232M558 291 659 157M559 195 452 232M559 195 659 157M599 57 659 157" stroke="#376afe" stroke-width="2.6"/>
+  <g>
+    <use href="#node" x="97" y="151"/>
+    <use href="#node" x="209" y="64"/>
+    <use href="#node" x="165" y="342"/>
+    <use href="#node" x="277" y="151"/>
+    <use href="#node" x="303" y="386"/>
+    <use href="#node" x="395" y="315"/>
+    <use href="#node" x="341" y="42"/>
+    <use href="#node" x="485" y="112"/>
+    <use href="#node" x="558" y="291"/>
+    <use href="#node" x="511" y="370"/>
+    <use href="#node" x="599" y="57"/>
+  </g>
+  <path d="M61 273 172 195 263 277 358 178 452 232 559 195 659 157" stroke="#fff" stroke-width="10"/>
+  <path d="M61 273 172 195 263 277 358 178 452 232 559 195 659 157" stroke="#ff6926" stroke-width="5.8"/>
+  <g>
+    <use href="#endpoint" x="61" y="273"/>
+    <use href="#step" x="172" y="195"/>
+    <use href="#step" x="263" y="277"/>
+    <use href="#step" x="358" y="178"/>
+    <use href="#step" x="452" y="232"/>
+    <use href="#step" x="559" y="195"/>
+    <use href="#endpoint" x="659" y="157"/>
+  </g>
+  <g fill="#112c65" font-family="Times New Roman, serif" font-style="italic" font-size="36" text-anchor="middle">
+    <text x="24" y="268">s</text>
+    <text x="696" y="171">t</text>
+  </g>
+  <g class="weights" fill="#2349ab" font-family="Times New Roman, serif" font-size="20" text-anchor="middle">
+    <g transform="translate(134.5 173)"><circle r="12" fill="#f6f9ff"/><text y="6.6">4</text></g>
+    <g transform="translate(153 107.5)"><circle r="12" fill="#f6f9ff"/><text y="6.6">3</text></g>
+    <g transform="translate(79 212)"><circle r="12" fill="#f6f9ff"/><text y="6.6">3</text></g>
+    <g transform="translate(168.5 268.5)"><circle r="12" fill="#f6f9ff"/><text y="6.6">3</text></g>
+    <g transform="translate(217.5 236)"><circle r="12" fill="#f6f9ff"/><text y="6.6" fill="#cc420c">2</text></g>
+    <g transform="translate(224.5 173)"><circle r="12" fill="#f6f9ff"/><text y="6.6">3</text></g>
+    <g transform="translate(116.5 234)"><circle r="12" fill="#f6f9ff"/><text y="6.6" fill="#cc420c">3</text></g>
+    <g transform="translate(243 107.5)"><circle r="12" fill="#f6f9ff"/><text y="6.6">2</text></g>
+    <g transform="translate(275 53)"><circle r="12" fill="#f6f9ff"/><text y="6.6">4</text></g>
+    <g transform="translate(214 309.5)"><circle r="12" fill="#f6f9ff"/><text y="6.6">2</text></g>
+    <g transform="translate(234 364)"><circle r="12" fill="#f6f9ff"/><text y="6.6">3</text></g>
+    <g transform="translate(113 307.5)"><circle r="12" fill="#f6f9ff"/><text y="6.6">7</text></g>
+    <g transform="translate(283 331.5)"><circle r="12" fill="#f6f9ff"/><text y="6.6">4</text></g>
+    <g transform="translate(329 296)"><circle r="12" fill="#f6f9ff"/><text y="6.6">6</text></g>
+    <g transform="translate(310.5 227.5)"><circle r="12" fill="#f6f9ff"/><text y="6.6" fill="#cc420c">4</text></g>
+    <g transform="translate(317.5 164.5)"><circle r="12" fill="#f6f9ff"/><text y="6.6">4</text></g>
+    <g transform="translate(309 96.5)"><circle r="12" fill="#f6f9ff"/><text y="6.6">4</text></g>
+    <g transform="translate(349 350.5)"><circle r="12" fill="#f6f9ff"/><text y="6.6">4</text></g>
+    <g transform="translate(376.5 246.5)"><circle r="12" fill="#f6f9ff"/><text y="6.6">4</text></g>
+    <g transform="translate(476.5 303)"><circle r="12" fill="#f6f9ff"/><text y="6.6">5</text></g>
+    <g transform="translate(453 342.5)"><circle r="12" fill="#f6f9ff"/><text y="6.6">3</text></g>
+    <g transform="translate(421.5 145)"><circle r="12" fill="#f6f9ff"/><text y="6.6">5</text></g>
+    <g transform="translate(405 205)"><circle r="12" fill="#f6f9ff"/><text y="6.6" fill="#cc420c">2</text></g>
+    <g transform="translate(413 77)"><circle r="12" fill="#f6f9ff"/><text y="6.6">3</text></g>
+    <g transform="translate(522 153.5)"><circle r="12" fill="#f6f9ff"/><text y="6.6">3</text></g>
+    <g transform="translate(542 84.5)"><circle r="12" fill="#f6f9ff"/><text y="6.6">4</text></g>
+    <g transform="translate(468.5 172)"><circle r="12" fill="#f6f9ff"/><text y="6.6">5</text></g>
+    <g transform="translate(534.5 330.5)"><circle r="12" fill="#f6f9ff"/><text y="6.6">2</text></g>
+    <g transform="translate(505 261.5)"><circle r="12" fill="#f6f9ff"/><text y="6.6">3</text></g>
+    <g transform="translate(608.5 224)"><circle r="12" fill="#f6f9ff"/><text y="6.6">6</text></g>
+    <g transform="translate(505.5 213.5)"><circle r="12" fill="#f6f9ff"/><text y="6.6" fill="#cc420c">3</text></g>
+    <g transform="translate(609 176)"><circle r="12" fill="#f6f9ff"/><text y="6.6" fill="#cc420c">2</text></g>
+    <g transform="translate(629 107)"><circle r="12" fill="#f6f9ff"/><text y="6.6">3</text></g>
+  </g>
+</svg>

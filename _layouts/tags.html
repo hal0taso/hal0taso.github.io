@@ -1,0 +1,28 @@
+---
+layout: default
+---
+{% assign ui = site.data.ui[page.lang] %}
+{% assign groups = site.tags | sort %}
+{% assign has_tags = false %}
+<div class="reading tag-index">
+  <h1>{{ page.title | escape }}</h1>
+  {% for group in groups %}
+    {% assign entries = group[1] | where: "lang", page.lang %}
+    {% if entries.size > 0 %}
+      {% assign has_tags = true %}
+      <section>
+        <h2 id="tag-{{ group[0] | slugify: 'raw' | escape }}">#{{ group[0] | escape }}</h2>
+        <ul>
+          {% for entry in entries %}
+          <li>
+            {% if entry.draft %}<strong>{{ ui.draft }}</strong>{% else %}<time datetime="{{ entry.date | date_to_xmlschema }}">{{ entry.date | date: "%Y.%m.%d" }}</time>{% endif %}
+            <a href="{{ entry.url | relative_url }}">{{ entry.title | escape }}</a>
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endif %}
+  {% endfor %}
+  {% unless has_tags %}<p>{{ page.empty_message | escape }}</p>{% endunless %}
+  <a class="back" href="{{ ui.home | relative_url }}#articles"><svg aria-hidden="true"><use href="#arrow"/></svg>{{ ui.back }}</a>
+</div>

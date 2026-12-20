@@ -1,1 +1,37 @@
-theme: jekyll-theme-cayman
+title: Optimization, Complexity, BBQ, Pasta
+author: Yuya Masumura
+description: Yuya Masumura の技術ブログです。数理最適化やアルゴリズム、Python を扱います。
+url: https://hal0taso.github.io
+baseurl: ""
+repository: hal0taso/hal0taso.github.io
+timezone: Asia/Tokyo
+lang: ja
+
+plugins:
+  - jekyll-sitemap
+  - jekyll-feed
+
+permalink: /posts/:title/
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      lang: ja
+  - scope:
+      path: en
+      type: posts
+    values:
+      lang: en
+      permalink: /en/posts/:title/
+
+exclude:
+  - "_drafts/*"
+  - "en/_drafts/*"
+  - README.md
+  - "*.ipynb"
+  - Makefile
+  - Gemfile
+  - Gemfile.lock
+  - vendor

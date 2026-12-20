@@ -1,0 +1,9 @@
+---
+layout: default
+---
+{% assign ui = site.data.ui[page.lang] %}
+<div class="reading profile">
+  <div class="eyebrow">{{ ui.profile }}</div>
+  <h1>{{ page.display_name | default: site.author | escape }}</h1>
+  <div class="prose">{{ content }}</div>
+</div>

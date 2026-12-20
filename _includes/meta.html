@@ -1,0 +1,21 @@
+<div class="meta">
+  {% if include.entry.topic %}<span>{{ ui.topics[include.entry.topic] | default: include.entry.topic | escape }}</span>{% endif %}
+  {% if include.entry.draft %}
+  <strong>{{ ui.draft }}</strong>
+  {% if include.entry.planned_date %}
+  <time class="planned" datetime="{{ include.entry.planned_date | date: '%Y-%m-%d' }}">{{ ui.planned }} {{ include.entry.planned_date | date: "%Y.%m.%d" }}</time>
+  {% endif %}
+  {% else %}
+  <time datetime="{{ include.entry.date | date_to_xmlschema }}">{% if include.body %}{{ ui.published }} {% endif %}{{ include.entry.date | date: "%Y.%m.%d" }}</time>
+  {% endif %}
+  {% if include.body %}
+    {% assign text = include.body | split: '<div class="footnotes"' | first | strip_html | normalize_whitespace %}
+    {% if include.entry.lang == 'en' %}
+      {% assign duration = text | number_of_words | divided_by: 200.0 %}
+    {% else %}
+      {% assign duration = text | remove: ' ' | remove: '　' | size | divided_by: 400.0 %}
+    {% endif %}
+    {% assign minutes = duration | ceil | at_least: 1 %}
+    <time class="reading-time" datetime="PT{{ minutes }}M">{{ ui.reading_time | replace: '%d', minutes }}</time>
+  {% endif %}
+</div>

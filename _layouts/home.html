@@ -1,0 +1,65 @@
+---
+layout: default
+---
+{% assign ui = site.data.ui[page.lang] %}
+{% assign posts = site.posts | where: "lang", page.lang %}
+{% assign feature = posts | where: "featured", true | first %}
+{% assign remaining = posts | where_exp: "entry", "entry.url != feature.url" %}
+<section class="feature"{% unless feature and remaining.size > 0 %} id="articles"{% endunless %}>
+  {% if feature %}
+  <div class="wrap featured-post">
+    <div class="intro">
+      <div class="eyebrow">Featured</div>
+      <h1><a href="{{ feature.url | relative_url }}">{{ feature.title | escape }}</a></h1>
+      {% include tags.html entry=feature %}
+      <p>{{ feature.description | default: feature.excerpt | strip_html | truncate: 140 | escape }}</p>
+      <a class="cta" href="{{ feature.url | relative_url }}">{{ ui.read }} <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+    {% if feature.image %}
+    <a class="cover" href="{{ feature.url | relative_url }}" tabindex="-1" aria-hidden="true">
+      <img src="{{ feature.image | relative_url }}" alt="" fetchpriority="high">
+    </a>
+    {% endif %}
+  </div>
+  {% else %}
+  <div class="wrap articles-heading">
+    <h1>{{ ui.posts }}</h1>
+    <img src="{{ '/assets/images/shortest-path.svg' | relative_url }}" alt="" width="720" height="440">
+  </div>
+  {% endif %}
+</section>
+{% if posts.size == 0 or remaining.size > 0 %}
+{% assign topics = remaining | map: "topic" | compact | uniq %}
+<div class="wrap article-list"{% if feature %} id="articles"{% endif %}>
+  {% if feature or topics.size > 1 %}
+  <div class="listing">
+    {% if feature %}<h2>{{ ui.latest }}</h2>{% endif %}
+    {% if topics.size > 1 %}
+    <div class="topics" hidden>
+      <button data-topic="" aria-pressed="true">{{ ui.all }}</button>
+      {% for topic in topics %}
+      <button data-topic="{{ topic | escape }}" aria-pressed="false">{{ ui.topics[topic] | default: topic | escape }}</button>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+  {% endif %}
+  {% if posts.size == 0 %}
+  <p class="no-posts">{{ ui.no_posts }}</p>
+  {% else %}
+  <div class="cards">
+    {% for entry in remaining %}
+    <article data-topic="{{ entry.topic | escape }}">
+      <a href="{{ entry.url | relative_url }}">
+        {% if entry.image %}<div class="thumbnail"><img src="{{ entry.image | relative_url }}" alt=""></div>{% endif %}
+        {% include meta.html entry=entry %}
+        <h3>{{ entry.title | escape }}</h3>
+        <p>{{ entry.description | default: entry.excerpt | strip_html | truncate: 140 | escape }}</p>
+      </a>
+      {% include tags.html entry=entry %}
+    </article>
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>
+{% endif %}

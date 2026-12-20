@@ -1,0 +1,50 @@
+ja:
+  home: /
+  about: /about/
+  posts: 記事一覧
+  draft: 下書き・非公開
+  planned: 公開予定
+  published: 公開日
+  reading_time: "読了目安 %d分"
+  no_posts: まだ記事はありません。
+  toc: 目次
+  profile: プロフィール
+  navigation: メインメニュー
+  skip: 本文へ
+  search: 記事を検索
+  placeholder: キーワードを入力
+  empty: 一致する記事がありません。別のキーワードでお試しください。
+  close: 閉じる
+  read: 記事を読む
+  latest: 最新の記事
+  all: すべて
+  back: 記事一覧へ
+  topics:
+    optimization: 数理最適化
+    algorithms: アルゴリズム
+    python: Python
+en:
+  home: /en/
+  about: /en/about/
+  posts: Articles
+  draft: Unpublished draft
+  planned: Planned for
+  published: Published
+  reading_time: "%d min read"
+  no_posts: No articles have been published yet.
+  toc: Table of contents
+  profile: About
+  navigation: Main menu
+  skip: Skip to content
+  search: Search articles
+  placeholder: Enter keywords
+  empty: No articles found. Try a different keyword.
+  close: Close
+  read: Read article
+  latest: Latest articles
+  all: All
+  back: All articles
+  topics:
+    optimization: Optimization
+    algorithms: Algorithms
+    python: Python
