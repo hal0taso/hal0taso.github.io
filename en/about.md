@@ -17,7 +17,6 @@ permalink: /en/about/
 
 - **March 2020** Master of Information Science, Department of Information and Physical Sciences, Graduate School of Information Science and Technology, Osaka University, Japan. My research focused on combinatorial optimization and algorithms.
 - **March 2018** Bachelor of Engineering, Division of Applied Science, Faculty of Engineering, Osaka University, Japan
-- **March 2014** Graduated from Koshi High School, Japan
 
 ## Publications
 

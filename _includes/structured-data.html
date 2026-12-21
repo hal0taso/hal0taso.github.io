@@ -1,0 +1,49 @@
+{% if page.url == "/" or page.layout == "about" or page.layout == "post" %}
+{% capture person -%}
+{
+  "@type": "Person",
+  "@id": {{ site.data.ui.ja.about | append: "#author" | absolute_url | jsonify }},
+  "name": {{ author_name | jsonify }},
+  "alternateName": {{ author_alias | jsonify }},
+  "url": {{ ui.about | absolute_url | jsonify }},
+  "sameAs": [{{ site.profiles.github | jsonify }}, {{ site.profiles.x | jsonify }}, {{ site.profiles.linkedin | jsonify }}]
+}
+{%- endcapture %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "url": {{ page.url | absolute_url | jsonify }},
+  "description": {{ description | jsonify }},
+  "inLanguage": {{ page.lang | jsonify }},
+  {% case page.layout %}
+  {% when "home" %}
+  "@type": "WebSite",
+  "name": {{ site.title | jsonify }},
+  "author": {{ person }}
+  {% when "about" %}
+  "@type": "ProfilePage",
+  "mainEntity": {{ person }}
+  {% when "post" %}
+  "@type": "BlogPosting",
+  "headline": {{ page.title | jsonify }},
+  "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+  {% if page.image %}
+  "image": {{ page.image | absolute_url | jsonify }},
+  {% endif %}
+  {% if page.recipe_yield and page.image %}
+  "mainEntity": {
+    "@type": "Recipe",
+    "name": {{ page.title | jsonify }},
+    "image": {{ page.image | absolute_url | jsonify }},
+    "description": {{ description | jsonify }},
+    "author": {{ person }},
+    "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+    "recipeCategory": {{ page.topic | jsonify }},
+    "recipeYield": {{ page.recipe_yield | jsonify }}
+  },
+  {% endif %}
+  "author": {{ person }}
+  {% endcase %}
+}
+</script>
+{% endif %}

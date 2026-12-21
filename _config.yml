@@ -1,6 +1,10 @@
 title: Optimization, Complexity, BBQ, Pasta
 author: Yuya Masumura
-description: Yuya Masumura の技術ブログです。数理最適化やアルゴリズム、Python を扱います。
+description: 増村優哉（Yuya Masumura）の個人ブログ。Gurobi MLを使った数理最適化の解説や、パスタ、パンなどのレシピを書いています。
+profiles:
+  github: https://github.com/hal0taso
+  x: https://x.com/__ukun
+  linkedin: https://jp.linkedin.com/in/yuyamsmr
 url: https://hal0taso.github.io
 baseurl: ""
 repository: hal0taso/hal0taso.github.io

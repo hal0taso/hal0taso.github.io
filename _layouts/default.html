@@ -7,6 +7,21 @@
 {% endif %}
 {% assign ja = editions | where: "lang", "ja" | first %}
 {% assign en = editions | where: "lang", "en" | first %}
+{% assign ja_profile = site.pages | where: "url", site.data.ui.ja.about | first %}
+{% assign author_name = site.author %}
+{% assign author_alias = ja_profile.display_name %}
+{% if page.lang == "ja" %}
+  {% assign author_name = ja_profile.display_name %}
+  {% assign author_alias = site.author %}
+{% endif %}
+{% capture document_title -%}
+  {%- case page.layout -%}
+    {%- when "home" -%}{{ site.title }} | {{ author_name }}
+    {%- when "about" -%}{{ author_name }}{% if page.lang == "ja" %}（{{ author_alias }}）{% endif %} | {{ page.title }}
+    {%- when "post" -%}{{ page.seo_title | default: page.title }} | {{ author_name }}
+    {%- else -%}{{ page.title }} | {{ site.title }}
+  {%- endcase -%}
+{%- endcapture %}
 {% assign description = page.description | default: page.excerpt | default: site.description | strip_html | normalize_whitespace | truncate: 160 %}
 <!doctype html>
 <html lang="{{ page.lang }}">
@@ -14,7 +29,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {% if site.show_drafts %}<meta name="robots" content="noindex,nofollow">{% endif %}
-  <title>{% if page.layout == "home" %}{{ site.title | escape }} | {{ site.author | escape }}{% else %}{{ page.title | escape }} | {{ site.title | escape }}{% endif %}</title>
+  {% if page.google_site_verification %}<meta name="google-site-verification" content="{{ page.google_site_verification | escape }}">{% endif %}
+  <title>{{ document_title | escape }}</title>
   <meta name="description" content="{{ description | escape }}">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
   {% if ja and en %}
@@ -22,7 +38,7 @@
   <link rel="alternate" hreflang="en" href="{{ en.url | absolute_url }}">
   {% endif %}
   <link rel="alternate" type="application/atom+xml" href="{{ '/feed.xml' | relative_url }}" title="{{ site.title | escape }}">
-  <meta property="og:title" content="{{ page.title | default: site.title | escape }}">
+  <meta property="og:title" content="{% if page.layout == 'about' %}{{ document_title | escape }}{% else %}{{ page.title | default: site.title | escape }}{% endif %}">
   <meta property="og:site_name" content="{{ site.title | escape }}">
   <meta property="og:description" content="{{ description | escape }}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
@@ -30,21 +46,10 @@
   <link rel="icon" href="{{ '/assets/mark.svg' | relative_url }}" type="image/svg+xml">
   {% if site.show_drafts %}{% assign preview_version = site.time | date: '%s' | prepend: '?v=' %}{% endif %}
   <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}{{ preview_version }}">
+  {% include structured-data.html %}
   {% if page.layout == "post" %}
-  <meta name="author" content="{{ site.author }}">
+  <meta name="author" content="{{ author_name | escape }}">
   <meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "BlogPosting",
-      "headline": {{ page.title | jsonify }},
-      "description": {{ description | jsonify }},
-      "url": {{ page.url | absolute_url | jsonify }},
-      "inLanguage": {{ page.lang | jsonify }},
-      "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
-      "author": { "@type": "Person", "name": {{ site.author | jsonify }}, "url": {{ ui.about | absolute_url | jsonify }} }
-    }
-  </script>
   {% if content contains '\(' or content contains '\[' %}
   <link rel="stylesheet" href="{{ '/assets/katex/katex.min.css' | relative_url }}">
   <script defer src="{{ '/assets/katex/katex.min.js' | relative_url }}"></script>
@@ -68,9 +73,9 @@
       </div>
       <div class="utilities">
         <button class="search-button" aria-label="{{ ui.search }}" aria-haspopup="dialog" hidden><svg><use href="#search"/></svg></button>
-        <a class="social github" href="https://github.com/hal0taso" rel="me" aria-label="GitHub"><svg aria-hidden="true"><use href="#github"/></svg></a>
-        <a class="social" href="https://x.com/__ukun" rel="me" aria-label="X (@__ukun)"><svg aria-hidden="true"><use href="#x"/></svg></a>
-        <a class="social" href="https://jp.linkedin.com/in/yuyamsmr" rel="me" aria-label="LinkedIn"><svg aria-hidden="true"><use href="#linkedin"/></svg></a>
+        <a class="social github" href="{{ site.profiles.github }}" rel="me" aria-label="GitHub"><svg aria-hidden="true"><use href="#github"/></svg></a>
+        <a class="social" href="{{ site.profiles.x }}" rel="me" aria-label="X (@__ukun)"><svg aria-hidden="true"><use href="#x"/></svg></a>
+        <a class="social" href="{{ site.profiles.linkedin }}" rel="me" aria-label="LinkedIn"><svg aria-hidden="true"><use href="#linkedin"/></svg></a>
         <div class="languages">
           <svg aria-hidden="true"><use href="#globe"/></svg>
           <a href="{{ ja.url | default: site.data.ui.ja.home | relative_url }}" lang="ja" aria-label="日本語{% unless ja %}の記事一覧{% endunless %}"{% if page.lang == "ja" %} aria-current="true"{% endif %}>JA</a>
@@ -83,7 +88,7 @@
   <main id="main">{{ content }}</main>
   <footer class="wrap">
     <small>© {{ site.time | date: "%Y" }} {{ site.author | escape }}</small>
-    <a href="https://github.com/hal0taso">GitHub</a>
+    <a href="{{ site.profiles.github }}">GitHub</a>
     <a href="{{ '/feed.xml' | relative_url }}">Atom</a>
   </footer>
   <dialog aria-label="{{ ui.search }}">
