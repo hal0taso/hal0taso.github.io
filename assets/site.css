@@ -242,7 +242,9 @@ article.with-sidebar {
 }
 .post-actions .back { margin-top: 0; min-height: 44px; }
 .share { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: .84rem; font-weight: 600; }
-.share a {
+.share form { margin: 0; }
+.share :is(a, button) {
+  appearance: none;
   display: grid;
   place-items: center;
   width: 44px;
@@ -253,7 +255,7 @@ article.with-sidebar {
 }
 .share .linkedin { color: #0a66c2; }
 .share svg { width: 19px; height: 19px; }
-.share a:is(:hover, :focus-visible) { border-color: currentColor; background: #f3f6fd; }
+.share :is(a, button):is(:hover, :focus-visible) { border-color: currentColor; background: #f3f6fd; }
 .profile h1 { margin-bottom: 16px; }
 .profile .prose > p + p { margin-top: .6em; }
 .profile li > strong:first-child { display: block; font-size: .86em; color: var(--muted); }

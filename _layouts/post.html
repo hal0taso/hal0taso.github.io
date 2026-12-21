@@ -16,17 +16,20 @@ layout: default
   <div class="post-actions">
     <a class="back" href="{{ ui.home | relative_url }}#articles"><svg aria-hidden="true"><use href="#arrow"/></svg>{{ ui.back }}</a>
     {% if page.draft != true and site.url contains 'https://' %}
-    {% assign share_url = page.url | absolute_url | url_encode %}
+    {% assign share_url = page.url | absolute_url %}
     <div class="share">
       {{ ui.share }}
-      <a class="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url={{ share_url }}"
+      <a class="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url={{ share_url | url_encode }}"
          target="_blank" rel="noopener noreferrer" aria-label="{{ ui.share_linkedin }}">
         <svg aria-hidden="true"><use href="#linkedin"/></svg>
       </a>
-      <a href="https://x.com/intent/tweet?text={{ page.title | url_encode }}&amp;url={{ share_url }}"
-         target="_blank" rel="noopener noreferrer" aria-label="{{ ui.share_x }}">
-        <svg aria-hidden="true"><use href="#x"/></svg>
-      </a>
+      <form action="https://x.com/intent/tweet" method="get" target="_blank" rel="noopener noreferrer">
+        <input type="hidden" name="text" value="{{ page.title | escape }}">
+        <input type="hidden" name="url" value="{{ share_url | escape }}">
+        <button type="submit" aria-label="{{ ui.share_x }}">
+          <svg aria-hidden="true"><use href="#x"/></svg>
+        </button>
+      </form>
     </div>
     {% endif %}
   </div>
