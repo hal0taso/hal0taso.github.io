@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="520" viewBox="0 0 780 520" role="img" aria-labelledby="title desc" lang="ja">
+  <title id="title">決定木アンサンブルの入力と出力</title>
+  <desc id="desc">全ての木に同じ入力 x を与える。各木で1枚ずつ青い葉に到達する。各木の出力を重み付きで足し、定数 b を加える。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 8" refX="9.6" refY="4" markerWidth="8" markerHeight="6" orient="auto"><path d="M0 0L10 4L0 8Z" fill="#151515"/></marker>
+    <style>
+      .edge{stroke:#151515;stroke-width:1.9;fill:none}
+      .arr{marker-end:url(#arrow)}
+      .node{fill:white;stroke:#151515;stroke-width:2}
+      .selected{fill:#0066df;stroke:#0066df}
+      .math{font-family:"Times New Roman",Times,serif;font-size:34px;font-style:italic}
+      .idx{font-size:24px}
+    </style>
+    <circle id="node" r="11" class="node"/>
+    <circle id="leaf" r="11" class="selected"/>
+  </defs>
+  <rect width="780" height="520" fill="white"/>
+  <g text-anchor="middle" font-family="Hiragino Sans,Yu Gothic,Noto Sans CJK JP,sans-serif" font-size="27" fill="#151515">
+    <rect class="edge" x="290" y="8" width="200" height="62"/>
+    <text x="390" y="49">入力 <tspan class="math">x</tspan></text>
+    <path class="edge arr" d="M390 70L122 133"/>
+    <path class="edge arr" d="M390 70V133"/>
+    <path class="edge arr" d="M390 70L658 133"/>
+    <g transform="translate(122 151)">
+      <path class="edge" d="M-54 67L-94 134M0 0L54 67"/>
+      <path stroke="#0066df" fill="none" stroke-width="3" d="M0 0L-54 67L-14 134"/>
+      <use href="#node"/><use href="#node" x="-54" y="67"/><use href="#node" x="54" y="67"/>
+      <use href="#node" x="-94" y="134"/><use href="#leaf" x="-14" y="134"/>
+    </g>
+    <g transform="translate(390 151)">
+      <path class="edge" d="M0 0L-54 67L-94 134M-54 67L-14 134M54 67L94 134"/>
+      <path stroke="#0066df" fill="none" stroke-width="3" d="M0 0L54 67L14 134"/>
+      <use href="#node"/><use href="#node" x="-54" y="67"/><use href="#node" x="54" y="67"/>
+      <use href="#node" x="-94" y="134"/><use href="#node" x="-14" y="134"/>
+      <use href="#leaf" x="14" y="134"/><use href="#node" x="94" y="134"/>
+    </g>
+    <text x="530" y="227" font-family="Times New Roman,serif" font-size="38">⋯</text>
+    <g transform="translate(658 151)">
+      <path class="edge" d="M0 0L54 67L14 134M54 67L94 134"/>
+      <path stroke="#0066df" fill="none" stroke-width="3" d="M0 0L-54 67"/>
+      <use href="#node"/><use href="#leaf" x="-54" y="67"/><use href="#node" x="54" y="67"/>
+      <use href="#node" x="14" y="134"/><use href="#node" x="94" y="134"/>
+    </g>
+    <g class="math">
+      <text x="122" y="339">h<tspan class="idx" dy="7" font-style="normal">1</tspan><tspan dy="-7">(x)</tspan></text>
+      <text x="390" y="339">h<tspan class="idx" dy="7" font-style="normal">2</tspan><tspan dy="-7">(x)</tspan></text>
+      <text x="658" y="339">h<tspan class="idx" dy="7">T</tspan><tspan dy="-7">(x)</tspan></text>
+    </g>
+    <path class="edge arr" d="M122 355L247 412"/>
+    <path class="edge arr" d="M390 355V412"/>
+    <path class="edge arr" d="M658 355L533 412"/>
+    <rect x="148" y="415" width="484" height="99" class="edge"/>
+    <text x="220" y="474">出力</text>
+    <g class="math">
+      <text x="326" y="475">y = b +</text>
+      <text x="418" y="475" font-size="43" font-style="normal">∑</text>
+      <text x="418" y="438" class="idx">T</text>
+      <text x="418" y="505" class="idx">t = 1</text>
+      <text x="521" y="475">w<tspan class="idx" dy="7">t</tspan><tspan dy="-7"> h</tspan><tspan class="idx" dy="7">t</tspan><tspan dy="-7">(x)</tspan></text>
+    </g>
+  </g>
+</svg>

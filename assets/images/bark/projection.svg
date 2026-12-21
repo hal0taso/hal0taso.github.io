@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="474" viewBox="0 0 780 474" role="img" aria-labelledby="title desc" lang="ja">
+  <title id="title">各木で選ばれた葉の共通部分への射影</title>
+  <desc id="desc">2変数の例。選択した3枚の葉に対応する長方形の共通部分を青で示す。上方にある入力 x を赤い矢印に沿って移し、共通部分の上端にある最も近い点 x′ に射影する。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 8" refX="9.6" refY="4" markerWidth="8" markerHeight="6" orient="auto"><path d="M0 0L10 4L0 8Z" fill="#151515"/></marker>
+    <marker id="red" viewBox="0 0 10 8" refX="9.6" refY="4" markerWidth="6.5" markerHeight="5.5" orient="auto"><path d="M0 0L10 4L0 8Z" fill="#c52425"/></marker>
+    <style>.math{font:italic 35px "Times New Roman",Times,serif}.ix{font-size:25px;font-style:normal}</style>
+  </defs>
+  <rect width="780" height="474" fill="white"/>
+  <g fill="none" stroke="#151515" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M67 430H746"/><path d="M67 430V17"/>
+  </g>
+  <g fill="#151515" font-family="Hiragino Sans,Yu Gothic,Noto Sans CJK JP,sans-serif" font-size="26" text-anchor="middle">
+    <text x="746" y="462" class="math">x<tspan class="ix" dy="6">1</tspan></text>
+    <text x="30" y="40" class="math">x<tspan class="ix" dy="6">2</tspan></text>
+    <g stroke-width="1.8">
+      <rect x="128" y="208" width="423" height="175" fill="#dbdcdf" fill-opacity=".65" stroke="#555"/>
+      <rect x="226" y="28" width="394" height="308" fill="#dcecff" fill-opacity=".66" stroke="#0066df" stroke-dasharray="10 5"/>
+      <rect x="308" y="81" width="390" height="324" fill="#fbc5bc" fill-opacity=".44" stroke="#c52425" stroke-dasharray="4 4"/>
+      <rect x="308" y="208" width="243" height="128" fill="#a9d0ff" stroke="#151515" stroke-width="2.3"/>
+    </g>
+    <text x="175" y="299" class="math">R<tspan dy="7" class="ix">1</tspan></text>
+    <text x="272" y="70" class="math" fill="#0052b1">R<tspan dy="7" class="ix">2</tspan></text>
+    <text x="658" y="365" class="math" fill="#ad2020">R<tspan dy="7" class="ix">3</tspan></text>
+    <path d="M430 125V198" stroke="#c52425" stroke-width="3.7" marker-end="url(#red)"/>
+    <circle cx="430" cy="118" r="6.8"/><circle cx="430" cy="208" r="6.8"/>
+    <text x="405" y="126" class="math">x</text>
+    <text x="400" y="248" class="math">x′</text>
+    <text x="448" y="170" text-anchor="start" fill="#ad2020">射影</text>
+    <text x="430" y="300">共通部分</text>
+  </g>
+</svg>
