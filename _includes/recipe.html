@@ -1,0 +1,42 @@
+{%- comment -%}
+  Markdownの材料表と手順リストに付けたクラスを目印にする。表の見出しや参考リンクは含めない。
+{%- endcomment -%}
+{%- assign ingredients = "" | split: "," -%}
+{%- assign tables = content | split: 'class="recipe-ingredients"' -%}
+{%- for table in tables offset:1 -%}
+  {%- assign rows = table | split: '</table>' | first | split: '<tbody>' | last | split: '<tr>' -%}
+  {%- for row in rows offset:1 -%}
+    {%- assign ingredient = row | replace: '</td>', ' ' | strip_html | normalize_whitespace -%}
+    {%- assign ingredients = ingredients | push: ingredient -%}
+  {%- endfor -%}
+{%- endfor -%}
+{%- assign steps = "" | split: "," -%}
+{%- assign lists = content | split: 'class="recipe-steps"' -%}
+{%- for list in lists offset:1 -%}
+  {%- assign items = list | split: '</ol>' | first | split: '<li>' -%}
+  {%- for item in items offset:1 -%}
+    {%- assign step = item | strip_html | normalize_whitespace -%}
+    {%- assign steps = steps | push: step -%}
+  {%- endfor -%}
+{%- endfor -%}
+{
+  "@type": "Recipe",
+  "name": {{ page.title | jsonify }},
+  "image": {{ page.image | absolute_url | jsonify }},
+  "description": {{ description | jsonify }},
+  "author": {{ person }},
+  "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+  "recipeCategory": {{ page.topic | jsonify }},
+  "recipeYield": {{ page.recipe_yield | jsonify }},
+  {% if ingredients.size > 0 %}
+  "recipeIngredient": {{ ingredients | jsonify }},
+  {% endif %}
+  {% if steps.size > 0 %}
+  "recipeInstructions": [
+    {% for step in steps %}
+    { "@type": "HowToStep", "text": {{ step | jsonify }} }{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ],
+  {% endif %}
+  "keywords": {{ page.tags | join: ", " | jsonify }}
+}

@@ -31,16 +31,7 @@
   "image": {{ page.image | absolute_url | jsonify }},
   {% endif %}
   {% if page.recipe_yield and page.image %}
-  "mainEntity": {
-    "@type": "Recipe",
-    "name": {{ page.title | jsonify }},
-    "image": {{ page.image | absolute_url | jsonify }},
-    "description": {{ description | jsonify }},
-    "author": {{ person }},
-    "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
-    "recipeCategory": {{ page.topic | jsonify }},
-    "recipeYield": {{ page.recipe_yield | jsonify }}
-  },
+  "mainEntity": {% include recipe.html %},
   {% endif %}
   "author": {{ person }}
   {% endcase %}
