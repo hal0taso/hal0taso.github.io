@@ -119,6 +119,7 @@ article.reading {
   border-radius: 10px;
 }
 .reading h1 { font-size: clamp(1.95rem, 3.3vw, 2.8rem); letter-spacing: -.04em; line-height: 1.4; margin: 14px 0 32px; text-wrap: balance; }
+article.reading h1:lang(ja) { line-break: strict; word-break: auto-phrase; overflow-wrap: anywhere; }
 .post-tags { display: flex; flex-wrap: wrap; gap: 5px 14px; color: var(--muted); font-size: .86rem; margin-top: 12px; }
 .post-tags a { overflow-wrap: anywhere; }
 .post-tags a:hover { text-decoration: underline; }
