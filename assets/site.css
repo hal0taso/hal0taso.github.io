@@ -183,7 +183,7 @@ article.with-sidebar {
 }
 .with-sidebar .toc .subsection { padding-left: 24px; }
 .with-sidebar .toc a[aria-current] { color: var(--blue); border-color: currentColor; }
-.with-sidebar .back { justify-self: start; margin-bottom: 40px; }
+.with-sidebar .post-actions { margin-bottom: 40px; }
 .tag-index section { margin: 2em 0; }
 .tag-index h2 { font-size: 1.2rem; scroll-margin-top: 1em; }
 .tag-index h2:target { color: var(--blue); }
@@ -230,6 +230,30 @@ article.with-sidebar {
 .highlight .nd { color: #ffcf8e; }
 .back { margin-top: 3rem; text-decoration: none; gap: 10px; }
 .back svg { transform: rotate(180deg); }
+.post-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 3rem;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.post-actions .back { margin-top: 0; min-height: 44px; }
+.share { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: .84rem; font-weight: 600; }
+.share a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+.share .linkedin { color: #0a66c2; }
+.share svg { width: 19px; height: 19px; }
+.share a:is(:hover, :focus-visible) { border-color: currentColor; background: #f3f6fd; }
 .profile h1 { margin-bottom: 16px; }
 .profile .prose > p + p { margin-top: .6em; }
 .profile li > strong:first-child { display: block; font-size: .86em; color: var(--muted); }

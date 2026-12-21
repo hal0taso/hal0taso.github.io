@@ -13,5 +13,21 @@ layout: default
     <nav aria-label="{{ ui.toc }}"></nav>
   </details>
   <div class="prose">{{ content }}</div>
-  <a class="back" href="{{ ui.home | relative_url }}#articles"><svg aria-hidden="true"><use href="#arrow"/></svg>{{ ui.back }}</a>
+  <div class="post-actions">
+    <a class="back" href="{{ ui.home | relative_url }}#articles"><svg aria-hidden="true"><use href="#arrow"/></svg>{{ ui.back }}</a>
+    {% if page.draft != true and site.url contains 'https://' %}
+    {% assign share_url = page.url | absolute_url | url_encode %}
+    <div class="share">
+      {{ ui.share }}
+      <a class="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url={{ share_url }}"
+         target="_blank" rel="noopener noreferrer" aria-label="{{ ui.share_linkedin }}">
+        <svg aria-hidden="true"><use href="#linkedin"/></svg>
+      </a>
+      <a href="https://x.com/intent/tweet?text={{ page.title | url_encode }}&amp;url={{ share_url }}"
+         target="_blank" rel="noopener noreferrer" aria-label="{{ ui.share_x }}">
+        <svg aria-hidden="true"><use href="#x"/></svg>
+      </a>
+    </div>
+    {% endif %}
+  </div>
 </article>

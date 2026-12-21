@@ -19,6 +19,9 @@ ja:
   latest: 最新の記事
   all: すべて
   back: 記事一覧へ
+  share: シェア
+  share_linkedin: LinkedInでシェア（新しいタブで開く）
+  share_x: Xでシェア（新しいタブで開く）
   topics:
     optimization: 数理最適化
     algorithms: アルゴリズム
@@ -44,6 +47,9 @@ en:
   latest: Latest articles
   all: All
   back: All articles
+  share: Share
+  share_linkedin: Share on LinkedIn (opens in a new tab)
+  share_x: Share on X (opens in a new tab)
   topics:
     optimization: Optimization
     algorithms: Algorithms
