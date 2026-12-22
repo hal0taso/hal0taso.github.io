@@ -393,6 +393,8 @@ body:has(dialog[open]) { overflow: hidden; }
   .cards .meta { margin: 15px 0 6px; }
   .reading { margin-block: 40px 60px; }
   .privacy h1:lang(ja) { font-size: min(8vw, 1.95rem); }
+  .privacy .prose > p:first-child, .analytics-setting label { text-wrap: balance; word-break: auto-phrase; }
+  .analytics-setting label { font-size: .9rem; }
   .privacy .analytics-setting { padding: 10px 14px 14px; }
   .reading header .meta { --meta-gap: clamp(5px, 2vw, 10px); }
   .post-tags { column-gap: 10px; font-size: .81rem; }
