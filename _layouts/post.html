@@ -10,7 +10,7 @@ layout: default
   </header>
   <details class="toc" hidden>
     <summary>{{ ui.toc }}</summary>
-    <nav aria-label="{{ ui.toc }}"></nav>
+    <nav class="toc-links" aria-label="{{ ui.toc }}"></nav>
   </details>
   <div class="prose">{{ content }}</div>
   <div class="post-actions">
@@ -34,3 +34,13 @@ layout: default
     {% endif %}
   </div>
 </article>
+<button class="toc-jump" type="button" aria-haspopup="dialog" hidden>
+  <svg aria-hidden="true"><use href="#list-icon"/></svg>{{ ui.toc }}
+</button>
+<dialog class="toc-sheet" aria-label="{{ ui.toc }}">
+  <div class="toc-sheet-header">
+    <strong>{{ ui.toc }}</strong>
+    <button type="button" aria-label="{{ ui.close }}"><svg aria-hidden="true"><use href="#close"/></svg></button>
+  </div>
+</dialog>
+<div class="copy-notice" role="status"></div>

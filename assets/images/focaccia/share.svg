@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" role="img">
+  <title>ローズマリーと塩をのせたイカスミとカボチャのフォカッチャ</title>
+  <defs>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="4" dy="12" stdDeviation="9" flood-color="#12224c" flood-opacity=".26"/>
+    </filter>
+    <radialGradient id="squid" cx=".4" cy=".34" r=".67">
+      <stop stop-color="#73605a"/><stop offset=".45" stop-color="#504643"/>
+      <stop offset=".84" stop-color="#362e31"/><stop offset=".96" stop-color="#43383b"/>
+      <stop offset="1" stop-color="#211f27"/>
+    </radialGradient>
+    <radialGradient id="pumpkin" cx=".39" cy=".34" r=".68">
+      <stop stop-color="#ffda68"/><stop offset=".4" stop-color="#ffb438"/>
+      <stop offset=".74" stop-color="#ff9722"/><stop offset=".93" stop-color="#f27519"/>
+      <stop offset="1" stop-color="#c64d0d"/>
+    </radialGradient>
+    <linearGradient id="pool" x2=".3" y2="1">
+      <stop stop-color="#160c16" stop-opacity=".56"/>
+      <stop offset=".7" stop-color="#310d06" stop-opacity=".1"/>
+      <stop offset="1" stop-color="#fff5b8" stop-opacity=".45"/>
+    </linearGradient>
+    <path id="loaf" d="M-27-154Q-2-160 24-153C42-152 64-144 76-136Q100-127 115-106
+      C129-94 143-69 146-56Q160-28 155 1Q158 24 148 47Q144 72 128 88
+      C121 105 103 118 83 131Q63 146 41 149Q17 159-2 155Q-29 158-50 146
+      C-69 143-93 129-107 114Q-128 98-138 72C-149 57-153 38-153 21
+      Q-160-1-153-27Q-151-51-139-69Q-129-95-108-110Q-93-129-67-137Q-48-150-27-154Z"/>
+    <g id="dimple">
+      <path fill="currentColor" opacity=".46" d="M-20 1C-22-9-6-17 3-16C15-17 24-8 20 2C14 16-12 20-20 1Z"/>
+      <path fill="url(#pool)" d="M-16 0C-16-7-6-12 3-12C13-12 19-6 15 1C7 14-13 11-16 0Z"/>
+      <path fill="#fff2c4" opacity=".65" d="M-6 6Q2 7 7 3Q3 10-6 6Z"/>
+      <path fill="#fff7df" opacity=".38" d="M-19-14Q-11-23 2-20Q-10-17-19-14Z"/>
+      <ellipse cx="16" cy="-13" rx="3" ry="2" fill="currentColor" opacity=".5"/>
+    </g>
+    <g id="crumb">
+      <use href="#dimple" transform="translate(-48 -105) rotate(-25)"/>
+      <use href="#dimple" transform="translate(14 -112) rotate(18) scale(.93)"/>
+      <use href="#dimple" transform="translate(81 -85) rotate(44)"/>
+      <use href="#dimple" transform="translate(-97 -61) rotate(-43) scale(.96 1.22)"/>
+      <use href="#dimple" transform="translate(-32 -50) rotate(35) scale(1.24)"/>
+      <use href="#dimple" transform="translate(31 -59) rotate(-22)"/>
+      <use href="#dimple" transform="translate(108 -43) rotate(38) scale(.84)"/>
+      <use href="#dimple" transform="translate(-123 -4) rotate(-70) scale(.94)"/>
+      <use href="#dimple" transform="translate(-67 -5) rotate(32)"/>
+      <use href="#dimple" transform="translate(4 -6) rotate(-19) scale(1.22)"/>
+      <use href="#dimple" transform="translate(66 -4) rotate(37) scale(1.22)"/>
+      <use href="#dimple" transform="translate(121 19) rotate(78) scale(.87)"/>
+      <use href="#dimple" transform="translate(-99 61) rotate(60)"/>
+      <use href="#dimple" transform="translate(-36 52) rotate(-34) scale(1.16)"/>
+      <use href="#dimple" transform="translate(24 52) rotate(31) scale(.92 1.12)"/>
+      <use href="#dimple" transform="translate(85 65) rotate(-20)"/>
+      <use href="#dimple" transform="translate(-48 105) rotate(25) scale(.9)"/>
+      <use href="#dimple" transform="translate(14 115) rotate(-20) scale(1.16)"/>
+      <use href="#dimple" transform="translate(65 102) rotate(-34) scale(.65)"/>
+      <path opacity=".25" fill="currentColor" d="M-106-52Q-80-97-44-77C-74-81-79-49-106-52ZM44-64Q82-43 74-18Q55-33 44-64ZM-65 98Q-24 68 14 88Q-5 87-13 113Q-24 91-65 98ZM78 76Q99 42 125 36Q116 61 78 76ZM-77 26Q-64 11-33 6Q-47 26-77 26Z"/>
+      <path fill="none" stroke="currentColor" opacity=".5" stroke-linecap="round" stroke-width="5" d="M-128 40Q-125 62-105 81M-77 114l7 4M-37 133q16 5 27 4M47-130l14 6M-109-84l12-15M111-72l3 4M122 62l6-15M64 119l26-17"/>
+      <path fill="none" stroke="#fff4d4" opacity=".46" stroke-linecap="round" stroke-width="4" d="M-136-46Q-125-78-115-83M-114-34l7-9M-140 11l2 10M-79-122q17-11 33-14M-34-139l12-3M33-135l9 3M79-114l13 9M-9-26l9-4M-48 31l14-4M57-28l6-2M2 94l12-3"/>
+    </g>
+    <g id="salt" fill="#fffdf0">
+      <path d="M-109-22l5-6 5 9-7 1ZM-89 24l6-5 4 5-3 4ZM-65 69l8-6 3 8-7 2ZM-41-85l7-3 1 6-6 2ZM18-35l9-6 2 9-9 2ZM38-101l4-7 6 5-3 6ZM102 12l6-7 4 6-5 4ZM72 82l5-6 6 8-9 1ZM-3 80l4-4 4 5-6 4ZM-45 120l2-7 8 6-5 4Z"/>
+      <path d="M-119-20h4v4h-4ZM-90 34h5v4h-5ZM-80-83h4v5h-4ZM-30-82h4v4h-4ZM15-45h4v4h-4ZM100 20h5v6h-5ZM82-30h4v4h-4ZM56 63h4v5h-4ZM2 26h5v5H2ZM-15 3h4v4h-4ZM33 97h4v5h-4Z"/>
+    </g>
+    <g id="sprig">
+      <path d="M-36 5Q-2-3 29 4" stroke="#47501e" stroke-width="3" fill="none"/>
+      <path fill="#465b24" d="M-19 2Q-6-15 11-14L-17 5ZM-1 1Q17-10 27-5L3 4ZM-12 2Q-5 12 15 17L-4 1ZM9 4Q23 15 34 12L14 2ZM19 3Q38-3 40 2L21 6Z"/>
+      <path fill="#8aa646" d="M-26 4Q-17-11-7-14L-21 3ZM-23 4Q-14 17-2 16L-18 4ZM-9 1Q1-11 13-9L-3 2ZM0 3Q14 17 24 17L6 3ZM11 2Q30-8 34-5L19 4Z"/>
+    </g>
+  </defs>
+  <g transform="translate(170 167) scale(1 .94)">
+    <use href="#loaf" y="11" fill="#1e1b24" filter="url(#shadow)"/>
+    <use href="#loaf" fill="url(#squid)"/>
+    <use href="#crumb" color="#130e1c"/>
+    <use href="#salt"/>
+    <use href="#sprig" transform="translate(-75 -83) rotate(-47)"/>
+    <use href="#sprig" transform="translate(44 -67) rotate(38) scale(1.13)"/>
+    <use href="#sprig" transform="translate(-30 -15) rotate(-70) scale(.75)"/>
+    <use href="#sprig" transform="translate(-67 57) rotate(34)"/>
+    <use href="#sprig" transform="translate(14 96) rotate(-15)"/>
+  </g>
+  <g transform="translate(318 308) scale(1.05 1)">
+    <use href="#loaf" y="12" fill="#a94512" filter="url(#shadow)"/>
+    <use href="#loaf" fill="url(#pumpkin)"/>
+    <use href="#crumb" transform="rotate(-23)" color="#ad3f0b"/>
+    <use href="#salt" transform="rotate(36)"/>
+    <use href="#sprig" transform="translate(-93 -33) rotate(112)"/>
+    <use href="#sprig" transform="translate(-16 -85) rotate(14) scale(.87)"/>
+    <use href="#sprig" transform="translate(81 -42) rotate(-22)"/>
+    <use href="#sprig" transform="translate(-2 4) rotate(-38) scale(1.2)"/>
+    <use href="#sprig" transform="translate(89 50) rotate(52) scale(.74)"/>
+    <use href="#sprig" transform="translate(-49 81) rotate(16) scale(.92)"/>
+  </g>
+</svg>

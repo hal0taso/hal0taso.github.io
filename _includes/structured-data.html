@@ -31,6 +31,9 @@
   "@type": "BlogPosting",
   "headline": {{ page.title | jsonify }},
   "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+  {% if page.last_modified_at %}
+  "dateModified": {{ page.last_modified_at | date_to_xmlschema | jsonify }},
+  {% endif %}
   {% if page.image %}
   "image": {{ page.image | absolute_url | jsonify }},
   {% endif %}

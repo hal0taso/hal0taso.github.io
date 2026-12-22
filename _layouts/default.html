@@ -9,6 +9,9 @@
 {% assign en = editions | where: "lang", "en" | first %}
 {% assign share_title = site.title %}
 {% assign document_title = site.title %}
+{% if site.google_analytics and site.url contains 'https://' and site.show_drafts != true and page.draft != true %}
+  {% assign analytics_id = site.google_analytics %}
+{% endif %}
 {% if page.title %}
   {% assign share_title = page.title | append: " | " | append: site.title %}
   {% assign document_title = page.seo_title | default: page.title | append: " | " | append: site.title %}
@@ -34,22 +37,37 @@
   <meta property="og:description" content="{{ description | escape }}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
   <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
+  {% if page.layout == "post" and page.draft != true and site.show_drafts != true %}
+  {% assign card_url = page.url | append: "share.png" | absolute_url %}
+  <meta property="og:image" content="{{ card_url | escape }}"{% if page.og_art %} data-art="{{ page.og_art | absolute_url | escape }}"{% endif %}>
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ page.title | escape }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{{ card_url | escape }}">
+  <meta name="twitter:image:alt" content="{{ page.title | escape }}">
+  {% else %}
   <meta name="twitter:card" content="summary">
+  {% endif %}
   <meta name="twitter:title" content="{{ share_title | escape }}">
   <meta name="twitter:description" content="{{ description | escape }}">
   <link rel="icon" href="{{ '/assets/mark.svg' | relative_url }}" type="image/svg+xml">
-  {% if site.show_drafts %}{% assign preview_version = site.time | date: '%s' | prepend: '?v=' %}{% endif %}
-  <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}{{ preview_version }}">
+  {% assign version = site.time | date: '%s' | prepend: '?v=' %}
+  <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}{{ version }}">
   {% include structured-data.html %}
   {% if page.layout == "post" %}
   <meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
+  {% if page.last_modified_at %}
+  <meta property="article:modified_time" content="{{ page.last_modified_at | date_to_xmlschema }}">
+  {% endif %}
   {% if content contains '\(' or content contains '\[' %}
   <link rel="stylesheet" href="{{ '/assets/katex/katex.min.css' | relative_url }}">
   <script defer src="{{ '/assets/katex/katex.min.js' | relative_url }}"></script>
   <script defer src="{{ '/assets/katex/contrib/auto-render.min.js' | relative_url }}"></script>
   {% endif %}
   {% endif %}
-  <script defer src="{{ '/assets/site.js' | relative_url }}{{ preview_version }}"></script>
+  <script defer src="{{ '/assets/site.js' | relative_url }}{{ version }}"></script>
 </head>
 <body>
   {% include icons.svg %}
@@ -81,9 +99,22 @@
   <main id="main">{{ content }}</main>
   <footer class="wrap">
     <small>© {{ site.time | date: "%Y" }} {{ site.author | escape }}</small>
+    {% if analytics_id %}
+    <button type="button" class="privacy-settings" hidden>{{ ui.analytics }}</button>
+    {% endif %}
     <a href="{{ site.profiles.github }}">GitHub</a>
     <a href="{{ '/feed.xml' | relative_url }}">Atom</a>
   </footer>
+  {% if analytics_id %}
+  <aside class="analytics-choice" aria-label="{{ ui.analytics }}" hidden>
+    <p>{{ ui.analytics_notice }} <a href="https://policies.google.com/technologies/partner-sites?hl={{ page.lang }}" rel="noreferrer" target="_blank">{{ ui.analytics_info }}</a></p>
+    <div>
+      <button type="button" data-choice="no">{{ ui.decline }}</button>
+      <button type="button" data-choice="yes">{{ ui.accept }}</button>
+    </div>
+  </aside>
+  <script defer src="{{ '/assets/analytics.js' | relative_url }}{{ version }}" data-id="{{ analytics_id | escape }}" data-origin="{{ site.url | escape }}"></script>
+  {% endif %}
   <dialog aria-label="{{ ui.search }}">
     <div class="query">
       <svg aria-hidden="true"><use href="#search"/></svg>

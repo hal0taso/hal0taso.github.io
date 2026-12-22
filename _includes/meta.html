@@ -7,6 +7,9 @@
   {% endif %}
   {% else %}
   <time datetime="{{ include.entry.date | date_to_xmlschema }}">{% if include.body %}{{ ui.published }} {% endif %}{{ include.entry.date | date: "%Y.%m.%d" }}</time>
+  {% if include.body and include.entry.last_modified_at %}
+  <time class="updated" datetime="{{ include.entry.last_modified_at | date_to_xmlschema }}">{{ ui.updated }} {{ include.entry.last_modified_at | date: "%Y.%m.%d" }}</time>
+  {% endif %}
   {% endif %}
   {% if include.body %}
     {% assign text = include.body | split: '<div class="footnotes"' | first | strip_html | normalize_whitespace %}

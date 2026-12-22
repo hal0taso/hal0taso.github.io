@@ -1,0 +1,74 @@
+name: Check and publish blog
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: Prepare a clean copy with article revision dates
+        run: |
+          mkdir _source
+          git archive HEAD | tar -x -C _source
+          python3 _tools/post_dates.py _source
+      - uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./_source
+          destination: ./_site
+      - name: Install the card renderer
+        run: |
+          npm install --prefix "$RUNNER_TEMP/cards" --ignore-scripts --no-audit --no-fund playwright@1.62.1
+          "$RUNNER_TEMP/cards/node_modules/.bin/playwright" install --with-deps chromium
+          sudo apt-get install -y fonts-noto-cjk
+      - name: Generate link previews
+        run: |
+          sudo chown -R "$(id -u):$(id -g)" _site
+          NODE_PATH="$RUNNER_TEMP/cards/node_modules" node _tools/og.cjs _site
+      - name: Test the checker and validate the site
+        run: |
+          node --test _tools/analytics_test.cjs
+          python3 _tools/check_site_test.py
+          python3 _tools/check_site.py _site
+      - name: Check external links
+        if: github.event_name != 'pull_request'
+        timeout-minutes: 3
+        continue-on-error: true
+        run: python3 _tools/check_site.py _site --external
+      - uses: actions/upload-pages-artifact@v4
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+        with:
+          path: ./_site
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - name: Publish to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
