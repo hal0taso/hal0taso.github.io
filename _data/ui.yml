@@ -23,11 +23,8 @@ ja:
   share: シェア
   share_linkedin: LinkedInでシェア（新しいタブで開く）
   share_x: Xでシェア（新しいタブで開く）
-  analytics: アクセス解析
-  analytics_notice: 記事の閲覧数を調べるため、同意した場合のみ Google アナリティクスで Cookie を使います。設定はページ下部で変更できます。
-  analytics_info: データの扱い
-  decline: 許可しない
-  accept: 許可する
+  privacy: プライバシーポリシー
+  privacy_url: /privacy/
   topics:
     optimization: 数理最適化
     algorithms: アルゴリズム
@@ -57,11 +54,8 @@ en:
   share: Share
   share_linkedin: Share on LinkedIn (opens in a new tab)
   share_x: Share on X (opens in a new tab)
-  analytics: Analytics
-  analytics_notice: With your permission, this site uses Google Analytics cookies to count page views. You can change your choice in the footer.
-  analytics_info: How Google uses this data
-  decline: Decline
-  accept: Allow
+  privacy: Privacy policy
+  privacy_url: /en/privacy/
   topics:
     optimization: Optimization
     algorithms: Algorithms

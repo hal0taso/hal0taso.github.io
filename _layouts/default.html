@@ -99,20 +99,11 @@
   <main id="main">{{ content }}</main>
   <footer class="wrap">
     <small>© {{ site.time | date: "%Y" }} {{ site.author | escape }}</small>
-    {% if analytics_id %}
-    <button type="button" class="privacy-settings" hidden>{{ ui.analytics }}</button>
-    {% endif %}
+    <a href="{{ ui.privacy_url | relative_url }}"{% if page.layout == "privacy" %} aria-current="page"{% endif %}>{{ ui.privacy }}</a>
     <a href="{{ site.profiles.github }}">GitHub</a>
     <a href="{{ '/feed.xml' | relative_url }}">Atom</a>
   </footer>
   {% if analytics_id %}
-  <aside class="analytics-choice" aria-label="{{ ui.analytics }}" hidden>
-    <p>{{ ui.analytics_notice }} <a href="https://policies.google.com/technologies/partner-sites?hl={{ page.lang }}" rel="noreferrer" target="_blank">{{ ui.analytics_info }}</a></p>
-    <div>
-      <button type="button" data-choice="no">{{ ui.decline }}</button>
-      <button type="button" data-choice="yes">{{ ui.accept }}</button>
-    </div>
-  </aside>
   <script defer src="{{ '/assets/analytics.js' | relative_url }}{{ version }}" data-id="{{ analytics_id | escape }}" data-origin="{{ site.url | escape }}"></script>
   {% endif %}
   <dialog aria-label="{{ ui.search }}">

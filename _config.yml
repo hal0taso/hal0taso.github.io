@@ -11,7 +11,7 @@ repository: hal0taso/hal0taso.github.io
 timezone: Asia/Tokyo
 lang: ja
 
-# Google Analytics 4 の測定 ID を設定した場合だけ、本番サイトで同意を確認する。
+# Google Analytics 4 の測定 ID を設定した場合だけ、本番サイトでアクセスを計測する。
 google_analytics: G-NL3FP58LWG
 
 plugins:

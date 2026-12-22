@@ -1,69 +1,68 @@
-// The release build can also be served locally. Never collect preview traffic.
+// A release build may also be served locally. Never collect preview traffic.
 (() => {
   const { id, origin } = document.currentScript.dataset;
   if (location.origin !== origin || !/^G-[A-Z0-9]+$/.test(id)) return;
 
+  // Keep the original key so a refusal from the old banner still applies.
   const key = 'analytics-consent-v1';
-  const settings = document.querySelector('.privacy-settings');
-  const panel = document.querySelector('.analytics-choice');
-  let consent;
-  try { applyConsent(localStorage.getItem(key)); } catch { return; }
-  settings.hidden = false;
-  settings.addEventListener('click', () => {
-    panel.hidden = !panel.hidden;
-    if (!panel.hidden) panel.querySelector('button').focus({ preventScroll: true });
-  });
-  for (const button of panel.querySelectorAll('button')) {
-    button.addEventListener('click', () => {
-      const choice = button.dataset.choice;
-      try { localStorage.setItem(key, choice); } catch {
-        if (choice === 'yes') return;
-        // A full store can reject writes. Remove the old grant if possible.
-        try { localStorage.removeItem(key); } catch {
-          // Never reload into a stale grant if even removal is blocked.
-          panel.hidden = true;
-          if (consent === 'yes') stop();
-          return;
-        }
+  const settings = document.querySelector('.analytics-setting');
+  const toggle = settings?.querySelector('input');
+  const error = settings?.querySelector('[role="alert"]');
+  let started = false;
+
+  if (settings) {
+    settings.hidden = false;
+    toggle.addEventListener('change', () => {
+      try {
+        localStorage.setItem(key, toggle.checked ? 'yes' : 'no');
+      } catch {
+        // Display the actual stored choice if the new one could not be saved.
+        sync();
+        error.hidden = false;
+        return;
       }
-      if (choice === 'yes' && window['ga-disable-' + id]) return location.reload();
-      applyConsent(choice);
+      sync();
     });
   }
 
-  // Keep other tabs and pages restored from the back/forward cache in sync.
+  sync();
   window.addEventListener('storage', event => {
-    if (event.storageArea === localStorage && (event.key === key || event.key === null)) {
-      applyConsent(localStorage.getItem(key));
-    }
+    if (event.key === key || event.key === null) sync();
   });
   window.addEventListener('pageshow', event => {
-    if (event.persisted) applyConsent(localStorage.getItem(key));
+    if (event.persisted) sync();
   });
 
-  function applyConsent(choice) {
-    panel.hidden = choice === 'yes' || choice === 'no';
-    const wasEnabled = consent === 'yes';
-    consent = choice;
-    if (wasEnabled === (choice === 'yes')) return;
-    if (choice === 'yes') return start();
-    stop();
-    location.reload();
-  }
-
-  function stop() {
-    window['ga-disable-' + id] = true;
-    for (const cookie of ['_ga', '_ga_' + id.slice(2)]) {
-      document.cookie = cookie + '=; Max-Age=0; Path=/; Secure';
+  function sync() {
+    let choice;
+    try { choice = localStorage.getItem(key); } catch { /* Unreadable preferences disable analytics. */ }
+    const enabled = choice === null || choice === 'yes';
+    if (settings) {
+      toggle.checked = enabled;
+      toggle.disabled = choice === undefined;
+      error.hidden = !toggle.disabled;
     }
+    if (!enabled) {
+      if (started) window['ga-disable-' + id] = true;
+      if (choice === 'no') {
+        for (const cookie of ['_ga', '_ga_' + id.slice(2)]) {
+          document.cookie = cookie + '=; Max-Age=0; Path=/; Secure';
+        }
+      }
+      if (started) location.reload();
+      return;
+    }
+    // Readers can visit the privacy page and change preferences without loading GA.
+    if (settings || started) return;
+    started = true;
+    start();
   }
 
   function start() {
     window.dataLayer = window.dataLayer || [];
     function gtag() { window.dataLayer.push(arguments); }
     gtag('consent', 'default', {
-      analytics_storage: 'granted', ad_storage: 'denied',
-      ad_user_data: 'denied', ad_personalization: 'denied'
+      ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'
     });
     gtag('js', new Date());
     gtag('config', id, {

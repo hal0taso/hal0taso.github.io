@@ -103,26 +103,15 @@ svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width:
 .cards p { color: var(--muted); margin-top: 9px; font-size: .916rem; line-height: 1.85; }
 footer { border-top: 1px solid var(--line); gap: 24px; flex-wrap: wrap; padding-block: 28px; color: var(--muted); font-size: .85rem; }
 footer small { margin-right: auto; font-size: inherit; }
-.analytics-choice {
-  position: fixed;
-  z-index: 4;
-  left: 16px;
-  bottom: calc(16px + env(safe-area-inset-bottom));
-  width: min(390px, 100% - 32px);
-  padding: 18px;
-  border-radius: 14px;
+.privacy .analytics-setting {
+  padding: 14px 18px;
   border: 1px solid var(--line);
-  background: white;
-  box-shadow: 0 8px 32px #112a6321;
-  font-size: .875rem;
+  border-radius: 10px;
+  background: #f6f8fd;
 }
-.analytics-choice a { color: var(--blue); text-decoration: underline; }
-.analytics-choice div { display: flex; gap: 12px; margin-top: 14px; }
-.analytics-choice button { flex: 1; min-height: 44px; color: var(--blue); border: 1px solid #cedafd; border-radius: 8px; }
-.analytics-choice button:hover { background: #f2f5ff; }
-@media (max-width: 639px) {
-  body:has(.analytics-choice:not([hidden])) .toc-jump { display: none; }
-}
+.analytics-setting label { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; font-size: .9375rem; }
+.analytics-setting input { width: 20px; height: 20px; flex: none; margin: 0; accent-color: var(--blue); }
+.analytics-setting p { color: var(--muted); font-size: .9rem; line-height: 1.75; }
 
 .reading { max-width: min(720px, 100% - var(--gutter) * 2); margin: 72px auto 96px; }
 main:has(> article.reading) {
@@ -403,6 +392,8 @@ body:has(dialog[open]) { overflow: hidden; }
   .cards h3 { font-size: 1.2rem; }
   .cards .meta { margin: 15px 0 6px; }
   .reading { margin-block: 40px 60px; }
+  .privacy h1:lang(ja) { font-size: min(8vw, 1.95rem); }
+  .privacy .analytics-setting { padding: 10px 14px 14px; }
   .reading header .meta { --meta-gap: clamp(5px, 2vw, 10px); }
   .post-tags { column-gap: 10px; font-size: .81rem; }
   .prose { font-size: 1rem; line-height: 1.9; }
@@ -412,7 +403,8 @@ body:has(dialog[open]) { overflow: hidden; }
   .prose .katex-display { padding: 1em .5em; font-size: .92em; }
   .prose .katex-display:has(.katex-tag) { font-size: clamp(.78em, 3.9vw, .92em); }
   .prose .katex-display .katex-html:has(> .katex-tag) { padding-inline-start: 0; }
-  footer { gap: 16px; font-size: .78rem; }
+  footer { gap: 12px 18px; font-size: .78rem; }
+  footer small { flex-basis: 100%; }
 }
 @media (max-width: 680px) {
   .brand { width: 100%; min-height: 56px; }

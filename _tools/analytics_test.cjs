@@ -9,78 +9,63 @@ const production = 'https://hal0taso.github.io';
 const id = 'G-TEST12345';
 const key = 'analytics-consent-v1';
 
-// ページごとに同意状態を分離し、外部スクリプトは取得せず挿入だけを記録する。
-function page(choice, origin = production) {
+function storageError() { throw new Error('Storage unavailable'); }
+
+// 外部スクリプトは取得せず、ページごとに挿入と Cookie の削除を記録する。
+function page({ choice, origin = production, policy = false, blocked = false } = {}) {
   const scripts = [], cookies = [];
-  const element = () => Object.assign(new EventTarget(), {
+  const toggle = new EventTarget();
+  const error = { hidden: true };
+  const settings = {
     hidden: true,
-    click() { this.dispatchEvent(new Event('click')); },
-    focus() {},
-  });
-  const yes = Object.assign(element(), { dataset: { choice: 'yes' } });
-  const no = Object.assign(element(), { dataset: { choice: 'no' } });
-  const settings = element();
-  const panel = Object.assign(element(), {
-    querySelector: () => no,
-    querySelectorAll: () => [no, yes],
-  });
+    querySelector: selector => selector === 'input' ? toggle : error,
+  };
   const document = {
     currentScript: { dataset: { origin: production, id } },
-    querySelector: selector => ({ '.privacy-settings': settings, '.analytics-choice': panel })[selector],
+    querySelector: selector => policy && selector === '.analytics-setting' ? settings : null,
     referrer: 'https://example.org/private?token=private',
     createElement: () => ({}),
     head: { append: tag => scripts.push(tag.src) },
     set cookie(value) { cookies.push(value); },
   };
   const location = {
-    origin, pathname: '/posts/bark/', search: '?q=private', hash: '#private',
+    origin, pathname: policy ? '/privacy/' : '/posts/bark/', search: '?q=private', hash: '#private',
     reloaded: false,
     reload() { this.reloaded = true; },
   };
   const values = new Map(choice ? [[key, choice]] : []);
   const localStorage = {
-    getItem: name => values.get(name) ?? null,
+    getItem: blocked ? storageError : name => values.get(name) ?? null,
     setItem: (name, value) => values.set(name, value),
-    removeItem: name => values.delete(name),
   };
   const window = new EventTarget();
   function otherTab(name, value) {
-    const oldValue = localStorage.getItem(name);
     if (name === null) values.clear();
     else if (value === null) values.delete(name);
     else localStorage.setItem(name, value);
     window.dispatchEvent(Object.assign(new Event('storage'), {
-      key: name, storageArea: localStorage, oldValue, newValue: value,
+      key: name, storageArea: localStorage, newValue: value,
     }));
   }
+  function change(checked) {
+    toggle.checked = checked;
+    toggle.dispatchEvent(new Event('change'));
+  }
+  function restore() {
+    window.dispatchEvent(Object.assign(new Event('pageshow'), { persisted: true }));
+  }
   runInNewContext(script, { window, document, location, localStorage, URL });
-  return { scripts, cookies, settings, panel, yes, no, location, window, localStorage, otherTab };
+  return { scripts, cookies, settings, toggle, error, location, window, localStorage, otherTab, change, restore };
 }
 
-test('未選択と拒否では計測を始めない', () => {
+test('初回は選択を保存せずに計測し、広告を無効にし、URLと参照元を絞る', () => {
   const p = page();
-  assert.equal(p.panel.hidden, false);
-  assert.equal(p.scripts.length, 0);
-  p.no.click();
-  assert.equal(p.localStorage.getItem(key), 'no');
-  assert.equal(p.panel.hidden, true);
-  assert.equal(p.scripts.length, 0);
-  const returning = page('no');
-  assert.equal(returning.panel.hidden, true);
-  assert.equal(returning.scripts.length, 0);
-});
-
-test('許可後に一度だけ読み込み、広告を無効にしてURLのクエリや参照元パスを除く', () => {
-  const p = page('no');
-  p.settings.click();
-  p.yes.click();
-  p.settings.click();
-  p.yes.click();
-  assert.equal(p.localStorage.getItem(key), 'yes');
+  p.restore();
   assert.deepEqual(p.scripts, ['https://www.googletagmanager.com/gtag/js?id=' + id]);
+  assert.equal(p.localStorage.getItem(key), null);
   const [consent, , config] = p.window.dataLayer;
   assert.equal(consent[0], 'consent');
-  assert.equal(consent[2].analytics_storage, 'granted');
+  assert.equal(consent[2].analytics_storage, undefined);
   for (const option of ['ad_storage', 'ad_user_data', 'ad_personalization']) {
     assert.equal(consent[2][option], 'denied');
   }
@@ -92,61 +77,81 @@ test('許可後に一度だけ読み込み、広告を無効にしてURLのク�
   assert.equal(config[2].page_referrer, 'https://example.org');
 });
 
-test('ローカルプレビューでは許可済みでも計測しない', () => {
-  const p = page('yes', 'http://127.0.0.1:8000');
-  assert.equal(p.settings.hidden, true);
-  assert.equal(p.panel.hidden, true);
+test('旧バナーでの選択を引き継ぎ、不明な値では計測しない', () => {
+  assert.equal(page({ choice: 'yes' }).scripts.length, 1);
+  assert.equal(page({ choice: 'no' }).scripts.length, 0);
+  assert.equal(page({ choice: 'other' }).scripts.length, 0);
+  assert.equal(page({ policy: true, choice: 'no' }).toggle.checked, false);
+});
+
+test('ポリシーのページでは計測せず、停止時は Cookie を削除し、再開も保存する', () => {
+  const p = page({ policy: true });
+  assert.equal(p.settings.hidden, false);
+  assert.equal(p.toggle.checked, true);
+  p.change(false);
+  assert.equal(p.localStorage.getItem(key), 'no');
+  assert.equal(p.toggle.checked, false);
+  for (const cookie of ['_ga', '_ga_TEST12345']) {
+    assert.ok(p.cookies.some(value => value.startsWith(cookie + '=; Max-Age=0')));
+  }
+  p.change(true);
+  assert.equal(p.localStorage.getItem(key), 'yes');
+  assert.equal(p.toggle.checked, true);
   assert.equal(p.scripts.length, 0);
-});
-
-test('別タブで許可すると、未選択のページでも計測を一度だけ開始する', () => {
-  const p = page();
-  p.otherTab(key, 'yes');
-  assert.equal(p.panel.hidden, true);
-  p.window.dispatchEvent(Object.assign(new Event('pageshow'), { persisted: true }));
-  assert.equal(p.scripts.length, 1);
-});
-
-function storageError() { throw new Error('Storage unavailable'); }
-
-test('許可を保存できない場合は計測しない', () => {
-  const p = page();
-  p.localStorage.setItem = storageError;
-  p.yes.click();
-  assert.equal(p.scripts.length, 0);
-});
-
-test('拒否の保存も以前の許可の削除もできない場合は計測を止めて再読込しない', () => {
-  const p = page('yes');
-  p.localStorage.setItem = p.localStorage.removeItem = storageError;
-  p.settings.click();
-  p.no.click();
-  assert.equal(p.window['ga-disable-' + id], true);
   assert.equal(p.location.reloaded, false);
 });
 
-function restoreAfterRevoke(p) {
-  p.localStorage.setItem(key, 'no');
-  p.window.dispatchEvent(Object.assign(new Event('pageshow'), { persisted: true }));
-}
+test('ローカルプレビューでは設定を表示せず、計測しない', () => {
+  const origin = 'http://127.0.0.1:8000';
+  assert.equal(page({ origin, choice: 'yes' }).scripts.length, 0);
+  assert.equal(page({ origin, policy: true }).settings.hidden, true);
+});
 
-for (const [label, revoke, expected] of [
-  ['同じタブで拒否', p => { p.settings.click(); p.no.click(); }, 'no'],
-  ['保存容量が足りない状態で拒否', p => { p.localStorage.setItem = storageError; p.no.click(); }, null],
-  ['別タブで拒否', p => p.otherTab(key, 'no'), 'no'],
-  ['別タブでストレージをクリア', p => p.otherTab(null, null), null],
-  ['拒否後に履歴キャッシュから復元', restoreAfterRevoke, 'no'],
+test('保存状態を読み取れないときは計測せず、設定画面でエラーを表示する', () => {
+  assert.equal(page({ blocked: true }).scripts.length, 0);
+  const p = page({ policy: true, blocked: true });
+  assert.equal(p.toggle.disabled, true);
+  assert.equal(p.error.hidden, false);
+});
+
+test('書き込み失敗時は保存済みの状態を表示し、設定を削除しない', () => {
+  for (const choice of ['yes', 'no']) {
+    const p = page({ policy: true, choice });
+    p.localStorage.setItem = storageError;
+    p.change(choice !== 'yes');
+    assert.equal(p.localStorage.getItem(key), choice);
+    assert.equal(p.toggle.checked, choice === 'yes');
+    assert.equal(p.error.hidden, false);
+    assert.equal(p.scripts.length, 0);
+  }
+});
+
+test('一度停止しても、設定を戻したときだけ計測を再開する', () => {
+  const p = page({ choice: 'no' });
+  p.otherTab('unrelated', 'yes');
+  assert.equal(p.scripts.length, 0);
+  p.otherTab(key, 'yes');
+  p.restore();
+  assert.equal(p.scripts.length, 1);
+  const policy = page({ policy: true, choice: 'no' });
+  policy.otherTab(null, null);
+  assert.equal(policy.toggle.checked, true);
+  assert.equal(policy.scripts.length, 0);
+});
+
+for (const [label, revoke] of [
+  ['別タブ', p => p.otherTab(key, 'no')],
+  ['履歴キャッシュから復元したページ', p => {
+    p.localStorage.setItem(key, 'no');
+    p.restore();
+  }],
 ]) {
-  test(label + 'すると、許可済みのページでも計測を停止する', () => {
-    const p = page('yes');
+  test('停止の設定を' + label + 'にも反映する', () => {
+    const p = page();
     assert.equal(p.scripts.length, 1);
-    p.otherTab('unrelated', 'no');
-    assert.equal(p.location.reloaded, false);
     revoke(p);
-    assert.equal(p.localStorage.getItem(key), expected);
     assert.equal(p.window['ga-disable-' + id], true);
     assert.equal(p.location.reloaded, true);
-    assert.ok(p.cookies.some(cookie => cookie.startsWith('_ga=; Max-Age=0')));
-    assert.ok(p.cookies.some(cookie => cookie.startsWith('_ga_TEST12345=; Max-Age=0')));
+    assert.equal(p.scripts.length, 1);
   });
 }

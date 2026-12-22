@@ -1,0 +1,15 @@
+---
+layout: default
+---
+<div class="reading privacy">
+  <h1>{{ page.title | escape }}</h1>
+  <div class="prose">
+    <p>{{ page.description | escape }}</p>
+    <div class="analytics-setting" hidden>
+      <label><input type="checkbox" autocomplete="off"> {{ page.analytics_label | escape }}</label>
+      <p>{{ page.analytics_hint | escape }}</p>
+      <p role="alert" hidden>{{ page.storage_error | escape }}</p>
+    </div>
+    {{ content }}
+  </div>
+</div>
