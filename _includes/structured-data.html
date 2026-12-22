@@ -3,8 +3,12 @@
 {
   "@type": "Person",
   "@id": {{ site.data.ui.ja.about | append: "#author" | absolute_url | jsonify }},
-  "name": {{ author_name | jsonify }},
-  "alternateName": {{ author_alias | jsonify }},
+  {% if page.layout == "about" %}
+  "name": {{ page.display_name | jsonify }},
+  "alternateName": {% if page.lang == "ja" %}{{ en.display_name | jsonify }}{% else %}{{ ja.display_name | jsonify }}{% endif %},
+  {% else %}
+  "name": {{ site.author | jsonify }},
+  {% endif %}
   "url": {{ ui.about | absolute_url | jsonify }},
   "sameAs": [{{ site.profiles.github | jsonify }}, {{ site.profiles.x | jsonify }}, {{ site.profiles.linkedin | jsonify }}]
 }

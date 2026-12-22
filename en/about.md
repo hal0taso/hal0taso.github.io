@@ -2,7 +2,8 @@
 layout: about
 lang: en
 title: About
-description: Work experience, education, publications and awards of Yuya Masumura, Technical Account Manager at Gurobi Japan.
+display_name: Yuya Masumura
+description: The author’s work experience, education, publications, and awards.
 permalink: /en/about/
 ---
 

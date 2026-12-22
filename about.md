@@ -3,7 +3,7 @@ layout: about
 lang: ja
 title: プロフィール
 display_name: 増村 優哉
-description: 増村優哉（Yuya Masumura）。株式会社Gurobi Japanのテクニカルアカウントマネージャー。職歴、学歴、論文、受賞歴を掲載しています。
+description: ブログの著者プロフィール。職歴、学歴、論文、受賞歴を掲載しています。
 permalink: /about/
 ---
 
