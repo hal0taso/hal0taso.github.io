@@ -12,7 +12,7 @@ timezone: Asia/Tokyo
 lang: ja
 
 # Google Analytics 4 の測定 ID を設定した場合だけ、本番サイトで同意を確認する。
-google_analytics:
+google_analytics: G-NL3FP58LWG
 
 plugins:
   - jekyll-sitemap

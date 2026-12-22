@@ -18,7 +18,15 @@
       const choice = button.dataset.choice;
       try { localStorage.setItem(key, choice); } catch {
         if (choice === 'yes') return;
+        // A full store can reject writes. Remove the old grant if possible.
+        try { localStorage.removeItem(key); } catch {
+          // Never reload into a stale grant if even removal is blocked.
+          panel.hidden = true;
+          if (consent === 'yes') stop();
+          return;
+        }
       }
+      if (choice === 'yes' && window['ga-disable-' + id]) return location.reload();
       applyConsent(choice);
     });
   }
@@ -39,11 +47,15 @@
     consent = choice;
     if (wasEnabled === (choice === 'yes')) return;
     if (choice === 'yes') return start();
+    stop();
+    location.reload();
+  }
+
+  function stop() {
     window['ga-disable-' + id] = true;
     for (const cookie of ['_ga', '_ga_' + id.slice(2)]) {
       document.cookie = cookie + '=; Max-Age=0; Path=/; Secure';
     }
-    location.reload();
   }
 
   function start() {

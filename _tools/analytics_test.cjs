@@ -41,6 +41,7 @@ function page(choice, origin = production) {
   const localStorage = {
     getItem: name => values.get(name) ?? null,
     setItem: (name, value) => values.set(name, value),
+    removeItem: name => values.delete(name),
   };
   const window = new EventTarget();
   function otherTab(name, value) {
@@ -106,6 +107,24 @@ test('別タブで許可すると、未選択のページでも計測を一度�
   assert.equal(p.scripts.length, 1);
 });
 
+function storageError() { throw new Error('Storage unavailable'); }
+
+test('許可を保存できない場合は計測しない', () => {
+  const p = page();
+  p.localStorage.setItem = storageError;
+  p.yes.click();
+  assert.equal(p.scripts.length, 0);
+});
+
+test('拒否の保存も以前の許可の削除もできない場合は計測を止めて再読込しない', () => {
+  const p = page('yes');
+  p.localStorage.setItem = p.localStorage.removeItem = storageError;
+  p.settings.click();
+  p.no.click();
+  assert.equal(p.window['ga-disable-' + id], true);
+  assert.equal(p.location.reloaded, false);
+});
+
 function restoreAfterRevoke(p) {
   p.localStorage.setItem(key, 'no');
   p.window.dispatchEvent(Object.assign(new Event('pageshow'), { persisted: true }));
@@ -113,6 +132,7 @@ function restoreAfterRevoke(p) {
 
 for (const [label, revoke, expected] of [
   ['同じタブで拒否', p => { p.settings.click(); p.no.click(); }, 'no'],
+  ['保存容量が足りない状態で拒否', p => { p.localStorage.setItem = storageError; p.no.click(); }, null],
   ['別タブで拒否', p => p.otherTab(key, 'no'), 'no'],
   ['別タブでストレージをクリア', p => p.otherTab(null, null), null],
   ['拒否後に履歴キャッシュから復元', restoreAfterRevoke, 'no'],
