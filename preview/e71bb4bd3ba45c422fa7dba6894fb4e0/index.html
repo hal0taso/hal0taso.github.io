@@ -1,0 +1,76 @@
+---
+layout: null
+sitemap: false
+---
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; img-src data: blob:; style-src 'unsafe-inline' blob:; font-src data:; connect-src 'self' blob:; worker-src blob:; frame-src 'self'; script-src 'sha256-m7BSFYlgIS91THZPKPWqpIJPlqTZDvEFulYbpG3v7NU=' 'sha256-4nq8duez2N+spwikl+Xl1Hdov6u2fg2JdSZ42o5RcCQ=' blob: 'wasm-unsafe-eval'">
+<title>下書きプレビュー</title>
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:light dark;font-family:system-ui,sans-serif}
+body{margin:0}main{margin:15vh auto;max-width:34em;padding:0 24px;line-height:1.85}
+h1{font-size:1.2rem}iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:white}
+</style>
+</head>
+<body>
+<main id="locked"><h1>下書きプレビュー</h1><p id="status" role="status">鍵を含む限定リンクから開いてください。</p></main>
+<script>(async () => {
+  const status = document.getElementById('status');
+  const token = location.hash.slice(1);
+  if (!/^[A-Za-z0-9_-]{43}$/.test(token)) return;
+  status.textContent = '下書きを開いています…';
+  if (!window.crypto?.subtle || !window.DecompressionStream) {
+    status.textContent = '新しいバージョンの Safari、Chrome、Firefox で開いてください。';
+    status.dataset.state = 'error';
+    return;
+  }
+  try {
+    const bytes = Uint8Array.from(atob(token.replace(/-/g,'+').replace(/_/g,'/')+'='), c => c.charCodeAt(0));
+    const key = await crypto.subtle.importKey('raw',bytes,'AES-GCM',false,['decrypt']);
+    bytes.fill(0);
+    const response = await fetch('./fafc03436f17e6287011e620accea7cd.bin',{credentials:'omit',cache:'no-store',mode:'same-origin',redirect:'error'});
+    if (!response.ok) throw Error();
+    const sealed = new Uint8Array(await response.arrayBuffer());
+    const raw = await crypto.subtle.decrypt({name:'AES-GCM',iv:sealed.slice(0,12)},key,sealed.subarray(12));
+    const stream = new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'));
+    const bundle = await new Response(stream).arrayBuffer();
+    const frame = document.createElement('iframe');
+    frame.title = '下書きプレビュー';
+    frame.referrerPolicy = 'no-referrer';
+    frame.sandbox = 'allow-scripts allow-popups allow-popups-to-escape-sandbox allow-downloads';
+    frame.style.visibility = 'hidden';
+    await new Promise((resolve,reject) => {
+      const timer = setTimeout(()=>{window.removeEventListener('message',open); reject(Error())},60000);
+      function open(e) {
+        if (e.source !== frame.contentWindow || e.origin !== 'null' || e.data !== 'open' || !e.ports[0]) return;
+        window.removeEventListener('message',open);
+        const port = e.ports[0];
+        port.onmessage = event => {
+          clearTimeout(timer);
+          port.close();
+          event.data === 'ready' ? resolve() : reject(Error());
+        };
+        port.postMessage(bundle,[bundle]);
+      }
+      window.addEventListener('message',open);
+      frame.srcdoc = new TextDecoder().decode(new Uint8Array(bundle,4,new DataView(bundle).getUint32(0)));
+      document.body.append(frame);
+    });
+    document.getElementById('locked').remove();
+    frame.style.visibility = 'visible';
+    frame.focus();
+  } catch {
+    document.querySelector('iframe')?.remove();
+    status.dataset.state = 'error';
+    status.textContent = '下書きを開けませんでした。限定リンクを末尾までコピーして、もう一度開いてください。';
+  }
+})();
+</script>
+</body>
+</html>
